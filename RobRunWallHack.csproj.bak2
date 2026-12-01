@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>RobRunWallHack</AssemblyName>
+    <RootNamespace>RobRunWallHack</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- test_reflect.cs también tiene un Main(); se indica cuál es el punto
+         de entrada de la aplicación (la clase Program de src/Main.cs). -->
+    <StartupObject>RobRunWallHack.Program</StartupObject>
+    <GenerateProgramFile>false</GenerateProgramFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Configurations>Debug;Release</Configurations>
+  </PropertyGroup>
+
+  <!-- dump\dump.cs es la salida de Il2CppDumper (datos de referencia: tipos y
+       campos de GameAssembly.dll). No se compila: se usa como tabla de offsets. -->
+  <ItemGroup>
+    <Compile Remove="dump\dump.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="config\settings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

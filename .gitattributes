@@ -1,0 +1,5 @@
+# dump/ es la salida de Il2CppDumper (datos de referencia: tipos y campos
+# de GameAssembly.dll). Los archivos >100 MB requieren Git LFS en la cuenta
+# gratuita de GitHub. dump.cs (78 MB) queda como archivo normal.
+dump/il2cpp.h filter=lfs
+dump/script.json filter=lfs

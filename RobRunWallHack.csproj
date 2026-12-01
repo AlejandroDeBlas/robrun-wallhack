@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>RobRunWallHack</AssemblyName>
+    <RootNamespace>RobRunWallHack</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- test_reflect.cs también tiene un Main(); se indica explícitamente el
+         punto de entrada de la aplicación (la clase Program de src/Main.cs).
+         StartupObject es la propiedad que el SDK mapea a /main: del compilador. -->
+    <StartupObject>RobRunWallHack.Program</StartupObject>
+    <MainClass>RobRunWallHack.Program</MainClass>
+    <GenerateProgramFile>false</GenerateProgramFile>
+    <!-- El SDK 8.0.424 incluye los archivos de AssemblyInfo generados en obj\ dos
+         veces (vía el glob por defecto y su propio mecanismo de archivos generados),
+         causando CS0579. Se desactiva el glob por defecto y las fuentes se listan
+         explícitamente en el ItemGroup de abajo. -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <Configurations>Debug;Release</Configurations>
+  </PropertyGroup>
+
+  <!-- dump\dump.cs es la salida de Il2CppDumper (datos de referencia: tipos y
+       campos de GameAssembly.dll). No se compila: se usa como tabla de offsets. -->
+  <ItemGroup>
+    <Compile Remove="dump\dump.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="src\*.cs" />
+    <Compile Include="aimbot\*.cs" />
+    <Compile Include="esp\*.cs" />
+    <Compile Include="memory\*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="config\settings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

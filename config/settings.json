@@ -1,0 +1,33 @@
+{
+  "maxRange": 200.0,
+  "drawBoxes": true,
+  "drawNames": true,
+  "drawHealthBar": true,
+  "drawDistance": true,
+  "drawDirectionLine": true,
+  "showHurtPlayers": true,
+  "boxColor": "Lime",
+  "hurtBoxColor": "Red",
+  "nameColor": "White",
+  "lineColor": "Yellow",
+  "healthColor": "Green",
+  "toggleKey": "F6",
+  "enabled": true,
+
+  "fov": 60.0,
+  "projectionFlipX": false,
+  "projectionFlipY": false,
+  "cameraDebug": true,
+
+  "cameraChain": [40, 208, 16, 856],
+  "cameraPosOffset": 16,
+  "cameraRotOffset": 28,
+
+  "entitiesChain": [40, 208, 16, 1304, 24],
+
+  "playerPosOffset": 88,
+  "playerHealthOffset": 280,
+  "playerAliveOffset": 240,
+  "playerIdOffset": 8,
+  "headHeightY": 1.6
+}

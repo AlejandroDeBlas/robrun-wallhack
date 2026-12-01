@@ -1,0 +1,3 @@
+# Salidas de compilacion de .NET (regenerables)
+bin/
+obj/
